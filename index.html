@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bring one word</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- The page may load its own files and nothing else. connect-src 'none' stops it from sending anything. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="A three-minute story you play. Bring one word you would never post online, and carry it home.">
+<meta name="theme-color" content="#06211f">
+<meta property="og:title" content="Bring one word">
+<meta property="og:description" content="A three-minute story you play. Carry one word home through the dark.">
+<meta property="og:image" content="https://dharanish-v.github.io/card.png">
+<meta property="og:url" content="https://dharanish-v.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="averia.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Loaded at the start, so no later request shows how far a visitor got. -->
+<link rel="preload" href="averia-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="narrow.svg" as="image">
+<link rel="preload" href="crowd.svg" as="image">
+<link rel="preload" href="tide.svg" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-place="house">
+<canvas id="world" aria-hidden="true"></canvas>
+
+<main>
+  <section id="title">
+    <h1>Bring one word</h1>
+    <p>A story you play in about three minutes. You'll carry something small through the dark, and see if it gets home.</p>
+    <div class="row">
+      <button id="loud">Begin with sound</button>
+      <button id="quiet" class="soft">Begin in silence</button>
+    </div>
+    <p class="fine"><a href="#maker" id="skip-all">Skip the story and see who made it</a></p>
+  </section>
+
+  <form id="ask-word" hidden autocomplete="off">
+    <label for="word">Think of one word you'd never post online.</label>
+    <input id="word" type="text" maxlength="14" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-gramm="false" enterkeyhint="done">
+    <div class="row">
+      <button type="submit">Give it to the light</button>
+      <button type="button" id="keep-word" class="soft">I'd rather not say</button>
+    </div>
+    <p class="fine">Anything but a password.</p>
+  </form>
+
+  <p id="say" aria-live="polite"></p>
+  <div id="choices" class="row"></div>
+  <div id="orbs"></div>
+
+  <section id="report" hidden tabindex="-1">
+    <h2>Here is everything this page learned about you.</h2>
+    <ul id="facts"></ul>
+    <p id="truth">All of it is in this tab, and nowhere else. The page is built so that it can't send anything, even to me. GitHub hosts it, so GitHub can see that somebody visited, but not what you did or what you wrote.</p>
+    <p id="fate-ask">It's yours. What should happen to it?</p>
+    <div class="row" id="fate">
+      <button id="keep">Keep it as a picture</button>
+      <button id="burn" class="soft">Let it go</button>
+    </div>
+  </section>
+
+  <section id="maker" hidden tabindex="-1">
+    <h2 id="maker-title">You just lived through three things I made.</h2>
+    <ol>
+      <li>
+        <h3>The Narrow</h3>
+        <p>You made yourself small to get through. <a href="https://github.com/dharanish-v/omni-compress">omni-compress</a> does that to pictures and sound, right where they are, in the browser or in Node.js.</p>
+        <button class="soft" data-go="narrow">Play this part</button>
+      </li>
+      <li>
+        <h3>The Crowd</h3>
+        <p>You told the real one from the copies by how it ended. <a href="https://github.com/dharanish-v/hifigram">hifigram</a> does that with music: it finds the best copy of a song on Telegram, and catches the fakes.</p>
+        <button class="soft" data-go="crowd">Play this part</button>
+      </li>
+      <li>
+        <h3>The Tide</h3>
+        <p>When something looked at you, you showed it an empty boat. <a href="https://github.com/dharanish-v/moonflow">Moonflow</a>, a private period tracker, has a second PIN that opens an empty decoy.</p>
+        <button class="soft" data-go="tide">Play this part</button>
+      </li>
+    </ol>
+    <p class="last">I'm Dharanish V. I think software should do its work close to you, and ask before anything leaves. Sometimes handing it over is worth it. Somebody should still ask.</p>
+    <div class="row">
+      <a class="button" href="https://github.com/dharanish-v">My work on GitHub</a>
+      <button class="soft" id="again">Start again</button>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button id="skip" class="soft" hidden>Skip this part</button>
+  <button id="sound" class="soft" hidden aria-pressed="false">Sound off</button>
+</nav>
+<noscript><p style="position:relative;padding:24px;color:#fff">This story needs JavaScript. You can find my work at <a style="color:#fff" href="https://github.com/dharanish-v">github.com/dharanish-v</a>.</p></noscript>
+<script src="main.js"></script>
+</body>
+</html>
